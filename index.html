@@ -3,7 +3,7 @@
 <head>  
   <meta charset="UTF-8" />  
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />  
-  <title>roscore // TEIO × HOSHINO · Humanoid Robot Engineer &amp; Rust/WASM Lab</title>  
+  <title>Junhee Won · Robotics Engineer | roscore</title>  
   <meta name="description" content="roscore — 휴머노이드 로봇 엔지니어 × 토카이 테이오 × 타카나시 호시노 듀얼 오시 포트폴리오 (Rust/WASM · 제어 · 액추에이터 · 터미널)" />  
   <style>  
     /* ============================================================  
@@ -844,6 +844,14 @@
     [data-mascot="off"] .guide-anchor {padding-inline-start:0;}
     @media(prefers-reduced-motion:reduce){.mascot-guide.arrive{animation:none!important;}}
 
+    .research-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+    .research-card{padding:18px;min-width:0;}
+    .research-card h3{font-size:1rem;line-height:1.4;margin:8px 0;}
+    .research-card a{color:var(--text);text-decoration:none;}
+    .research-card a:hover{color:var(--accent-3);text-decoration:underline;}
+    .research-card p{color:var(--muted);font-size:.8rem;margin:6px 0;}
+    .research-year{color:var(--dim);font-size:.75rem;font-weight:600;}
+    @media(max-width:620px){.research-grid{grid-template-columns:1fr;}}
   </style>  
 </head>  
 <body>  
@@ -1016,10 +1024,28 @@
       </div>  
     </section>
 
+    <section id="research">
+      <div class="sec-head"><h2><span>02 //</span> Selected Research</h2><span class="sec-note">Peer-reviewed IEEE conference publications</span></div>
+      <div class="research-grid">
+        <article class="card-surface research-card">
+          <span class="research-year">UR 2024 · First author · IEEE</span>
+          <h3><a href="https://doi.org/10.1109/UR61395.2024.10597459" target="_blank" rel="noopener">Design and Development of the Linear Actuator for Enhanced Agility in Humanoid Robot ↗</a></h3>
+          <p><strong>Junhee Won</strong>, Gihun Kang, Sunhyuk Jee, Minsung Ahn, Jeakweon Han</p>
+          <p>21st International Conference on Ubiquitous Robots, pp. 648–654.</p>
+        </article>
+        <article class="card-surface research-card">
+          <span class="research-year">UR 2023 · Co-author · IEEE</span>
+          <h3><a href="https://doi.org/10.1109/UR57808.2023.10202277" target="_blank" rel="noopener">The Development of the Linear Actuator with the Series Elastic System for Robot Linkage Mechanisms ↗</a></h3>
+          <p>Gihun Kang, <strong>Junhee Won</strong>, Minsung Ahn, Jeakweon Han</p>
+          <p>20th International Conference on Ubiquitous Robots, pp. 764–770.</p>
+        </article>
+      </div>
+    </section>
+
     <!-- FILTERABLE REAL REPOSITORIES MATRIX -->  
     <section id="labs">  
       <div class="sec-head">  
-        <h2><span>02 //</span> Project Matrix</h2>  
+        <h2><span>03 //</span> Project Matrix</h2>  
         <span class="sec-note">github.com/roscore 실제 공개 저장소 기준</span>  
       </div>  
       <div class="filters" role="tablist" aria-label="Project categories">  
@@ -1036,7 +1062,7 @@
     <!-- ACHIEVEMENTS -->  
     <section id="badges">  
       <div class="sec-head">  
-        <h2><span>03 //</span> GitHub Achievements</h2>  
+        <h2><span>04 //</span> GitHub Achievements</h2>  
         <span class="sec-note">프로필 실제 인증 배지</span>  
       </div>  
       <div class="ach-row">
@@ -1344,7 +1370,7 @@
 
     // Progressive enhancement: a single guide sprite; no click interception.
     const guideBtn=document.getElementById("guideBtn");
-    const guideAnchors=[...document.querySelectorAll(".hero-main h1,#terminal .sec-head h2,#labs .sec-head h2,#badges .sec-head h2")];
+    const guideAnchors=[...document.querySelectorAll(".hero-main h1,#terminal .sec-head h2,#research .sec-head h2,#labs .sec-head h2,#badges .sec-head h2")];
     const guideSprite=document.createElement("img");
     guideSprite.src="assets/teio-guide.png";
     guideSprite.alt="";
@@ -1356,13 +1382,20 @@
     const idleMs=3000;
     let idleTimer=null, lastPointer=null, activeAction=null, hopTimer=null;
     function stopIdleTimer(){if(idleTimer!==null){clearTimeout(idleTimer);idleTimer=null;}}
+    function setMascotState(state){
+      document.documentElement.dataset.cursorState=state;
+      if(!finePointer.matches&&guideSprite.dataset.kind!==state){
+        guideSprite.dataset.kind=state;
+        guideSprite.src=state==="hoshino"?"assets/hoshino-sleep.png":"assets/teio-guide.png";
+      }
+    }
     function startMovingCursor(){
       stopIdleTimer();
-      if(!guideEnabled||!finePointer.matches||document.hidden)return;
-      document.documentElement.dataset.cursorState="teio";
+      if(!guideEnabled||document.hidden)return;
+      setMascotState("teio");
       idleTimer=setTimeout(()=>{
         idleTimer=null;
-        if(guideEnabled&&finePointer.matches&&!document.hidden)document.documentElement.dataset.cursorState="hoshino";
+        if(guideEnabled&&!document.hidden)setMascotState("hoshino");
       },idleMs);
     }
     function clearAction(){
@@ -1433,11 +1466,13 @@
       if(enabled&&!finePointer.matches){guideAnchors.forEach(a=>a.classList.add("guide-anchor"));queueGuide();}
       else{guideSprite.remove();guideCurrent=null;guideAnchors.forEach(a=>a.classList.remove("guide-anchor"));}
       lastPointer=null;clearAction();
-      if(enabled&&finePointer.matches)startMovingCursor();
+      if(enabled)startMovingCursor();
       else{stopIdleTimer();document.documentElement.dataset.cursorState="teio";}
     }
     guideBtn.addEventListener("click",()=>setGuide(!guideEnabled));
-    window.addEventListener("scroll",queueGuide,{passive:true});
+    window.addEventListener("scroll",()=>{if(!finePointer.matches)startMovingCursor();queueGuide();},{passive:true});
+    window.addEventListener("touchstart",()=>{if(!finePointer.matches)startMovingCursor();},{passive:true});
+    window.addEventListener("touchmove",()=>{if(!finePointer.matches)startMovingCursor();},{passive:true});
     window.addEventListener("resize",queueGuide,{passive:true});
     finePointer.addEventListener?.("change",()=>setGuide(guideEnabled));
     setGuide(guideEnabled);
