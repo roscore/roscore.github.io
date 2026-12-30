@@ -1,5 +1,5 @@
 <!DOCTYPE html>  
-<html lang="ko" data-oshi="dual">  
+<html lang="ko" data-oshi="teio">  
 <head>  
   <meta charset="UTF-8" />  
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />  
@@ -852,6 +852,14 @@
     .research-card p{color:var(--muted);font-size:.8rem;margin:6px 0;}
     .research-year{color:var(--dim);font-size:.75rem;font-weight:600;}
     @media(max-width:620px){.research-grid{grid-template-columns:1fr;}}
+    .systems-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+    .systems-card{padding:18px;min-width:0;border-top:2px solid var(--accent-2);}
+    .systems-no{font-family:monospace;font-size:.75rem;color:var(--accent-2);font-weight:700;overflow-wrap:anywhere;}
+    .systems-card h3{font-size:1rem;margin:8px 0;color:var(--text);}
+    .systems-card p,.systems-note{color:var(--muted);font-size:.88rem;line-height:1.6;}
+    .systems-note{margin:12px 0 24px;}
+    @media(max-width:900px){.systems-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+    @media(max-width:580px){.systems-grid{grid-template-columns:1fr;}.systems-card{padding:14px;}}
   </style>  
 </head>  
 <body>  
@@ -873,13 +881,13 @@
     <div class="nav-inner">  
       <div class="brand">  
         <span class="pulse" aria-hidden="true"></span>  
-        <span>roscore@abydos-tc</span>  
-        <span class="brand-tag">TEIO × HOSHINO</span>  
+        <span>roscore@humanoid</span>  
+        <span class="brand-tag">TEIO</span>  
       </div>  
       <div class="nav-controls">  
         <div class="oshi-switch" role="group" aria-label="Theme switcher">  
-          <button class="oshi-btn active" data-mode="dual" type="button">DUAL</button>  
-          <button class="oshi-btn" data-mode="teio" type="button">👑 TEIO</button>  
+          <button class="oshi-btn" data-mode="dual" type="button">DUAL</button>  
+          <button class="oshi-btn active" data-mode="teio" type="button">👑 TEIO</button>  
           <button class="oshi-btn" data-mode="hoshino" type="button">💤 HOSHINO</button>  
         </div>  
         <button id="guideBtn" class="btn-chip" type="button" aria-pressed="true" title="Toggle mascot guidance and cursors">MASCOTS ON</button>
@@ -896,20 +904,20 @@
       <span>ROS 2</span>  
       <span class="t-cyan">CAN-FD / ETHERCAT</span>  
       <span class="t-pink">UHE~ 낮잠 시간</span>  
-      <span>RUST / WASM / WEBGL2</span>  
+      <span>RUST / C / C++</span>  
       <span class="t-gold">HACHIMI~!!</span>  
       <span class="t-cyan">LIPM / ZMP / CAPTURE POINT</span>  
       <span class="t-pink">ABYDOS TASK FORCE</span>  
-      <span>EPOS4 6-DOF</span>  
+      <span>EMBEDDED CONTROL</span>  
       <span class="t-gold">★ UNDEFEATED TRIPLE CROWN</span>  
       <span>ROS 2</span>  
       <span class="t-cyan">CAN-FD / ETHERCAT</span>  
       <span class="t-pink">UHE~ 낮잠 시간</span>  
-      <span>RUST / WASM / WEBGL2</span>  
+      <span>RUST / C / C++</span>  
       <span class="t-gold">HACHIMI~!!</span>  
       <span class="t-cyan">LIPM / ZMP / CAPTURE POINT</span>  
       <span class="t-pink">ABYDOS TASK FORCE</span>  
-      <span>EPOS4 6-DOF</span>  
+      <span>EMBEDDED CONTROL</span>  
     </div>  
   </div>
 
@@ -917,10 +925,10 @@
     <!-- HERO -->  
     <section class="hero">  
       <div class="card-surface hero-main">  
-        <div id="modeBanner" class="mode-banner">✦ DUAL OSHI MODE · 로얄 블루 × 아비도스 시안/핑크</div>  
+        <div id="modeBanner" class="mode-banner">👑 TEIO · ROYAL BLUE / GOLD</div>  
         <h1>@roscore<span class="cursor" aria-hidden="true"></span></h1>  
         <p class="lead">  
-          휴머노이드 로봇 엔지니어 (AeiRobot · Republic of Korea). 낮에는 <strong>실시간 제어 · 액추에이터 · Rust/WASM 랩</strong>을 굴리고, 밤에는 <strong>토카이 테이오</strong>의 무패 스텝과 <strong>타카나시 호시노</strong>의 낮잠 텐션으로 코딩합니다.  
+          <strong>Full-size humanoid robotics systems engineer</strong> · AeiROBOT, Republic of Korea. I contribute across firmware, real-time Linux and robot OS, deterministic communication, low-level motion control, and platform integration.  
         </p>  
         <div class="cta-row">  
           <a class="btn-primary" href="https://github.com/roscore" target="_blank" rel="noopener">GitHub profile</a>  
@@ -929,13 +937,13 @@
           <a class="btn-chip" href="https://arobot4all.com/" target="_blank" rel="noopener">arobot4all.com</a>  
         </div>  
         <div class="chip-row">  
-          <span class="chip">Rust / WASM</span>  
-          <span class="chip">WebGL2</span>  
-          <span class="chip">C++ / C</span>  
-          <span class="chip">ROS</span>  
-          <span class="chip">MATLAB</span>  
+          <span class="chip">Embedded Rust / C / C++</span>  
+          <span class="chip">PREEMPT_RT</span>  
+          <span class="chip">Servo control / FOC</span>  
+          <span class="chip">ROS 2 / DDS</span>  
+          <span class="chip">HIL / System ID</span>  
           <span class="chip">CAN-FD / EtherCAT</span>  
-          <span class="chip">Linux / Docker</span>  
+          <span class="chip">System architecture</span>  
         </div>  
       </div>
 
@@ -961,12 +969,24 @@
           <span class="main-avatar-tag">@roscore · LIVE AVATAR</span>  
         </div>
 
-        <p class="avatar-caption">Humanoid robotics · Real-time control</p>  
+        <p class="avatar-caption">Humanoid platforms · Embedded systems · Real-time control</p>  
       </aside>  
     </section>
 
     
 
+    <section id="systems">
+      <div class="sec-head"><h2><span>01 //</span> Full-size humanoid systems</h2><span class="sec-note">Engineering scope · firmware to platform</span></div>
+      <div class="systems-grid">
+        <article class="card-surface systems-card"><div class="systems-no">01 / Rust / C / C++</div><h3>Embedded firmware</h3><p>Motor-drive firmware, interrupt-driven control, encoder feedback, calibration, fault handling and firmware lifecycle.</p></article>
+        <article class="card-surface systems-card"><div class="systems-no">02 / Linux / real-time</div><h3>Kernel &amp; robot OS</h3><p>PREEMPT_RT integration, scheduler and interrupt behavior, CPU affinity, timing/jitter analysis, and deployment on embedded compute.</p></article>
+        <article class="card-surface systems-card"><div class="systems-no">03 / EtherCAT / CAN-FD</div><h3>Deterministic communication</h3><p>Distributed clocks, cyclic process data, CAN communication, synchronization, bus diagnostics and recovery.</p></article>
+        <article class="card-surface systems-card"><div class="systems-no">04 / Actuators / servo loops</div><h3>Low-level motion control</h3><p>FOC, cascaded current/velocity/position control, impedance, linear and rotary actuator integration, trajectory tracking and protection.</p></article>
+        <article class="card-surface systems-card"><div class="systems-no">05 / ROS 2 / DDS / IPC</div><h3>Robot system architecture</h3><p>Hardware abstraction, real-time execution domains, middleware boundaries, state management and end-to-end integration.</p></article>
+        <article class="card-surface systems-card"><div class="systems-no">06 / HIL / simulation / data</div><h3>Verification &amp; research</h3><p>Timing instrumentation, bench and regression tests, system identification, kinematics, simulation and reproducible analysis.</p></article>
+      </div>
+      <p class="systems-note">Public repositories below demonstrate reusable engineering methods, not proprietary platform implementations.</p>
+    </section>
     <!-- TELEMETRY: OSCILLOSCOPE + VERIFIED KPIS -->  
     <section class="telemetry-grid">  
       <div class="card-surface scope-wrap">  
@@ -987,7 +1007,7 @@
     <!-- INTERACTIVE TERMINAL WITH EASTER EGGS -->  
     <section id="terminal">  
       <div class="sec-head">  
-        <h2><span>01 //</span> Interactive Shell &amp; Oshi Easter Eggs</h2>  
+        <h2><span>02 //</span> Interactive Shell</h2>  
         <span class="sec-note">로봇 명령어 + 덕질 이스터에그(`teio`, `hoshino`, `uhe`, `hachimi`, `oshi`, `nap`) 지원!</span>  
       </div>  
       <div class="terminal">  
@@ -997,7 +1017,7 @@
             <span class="dot" style="background:#f5c542"></span>  
             <span class="dot" style="background:#34d399"></span>  
           </div>  
-          <span>roscore@abydos-tc: ~/humanoid_ws</span>  
+          <span>roscore@humanoid: ~/systems</span>  
           <span>zsh · kst</span>  
         </div>  
         <div id="termOut" class="term-body" role="log" aria-live="polite"></div>  
@@ -1025,7 +1045,7 @@
     </section>
 
     <section id="research">
-      <div class="sec-head"><h2><span>02 //</span> Selected Research</h2><span class="sec-note">Peer-reviewed IEEE conference publications</span></div>
+      <div class="sec-head"><h2><span>03 //</span> Selected Research</h2><span class="sec-note">Peer-reviewed IEEE conference publications</span></div>
       <div class="research-grid">
         <article class="card-surface research-card">
           <span class="research-year">UR 2024 · First author · IEEE</span>
@@ -1045,7 +1065,7 @@
     <!-- FILTERABLE REAL REPOSITORIES MATRIX -->  
     <section id="labs">  
       <div class="sec-head">  
-        <h2><span>03 //</span> Project Matrix</h2>  
+        <h2><span>04 //</span> Open-source Projects</h2>  
         <span class="sec-note">github.com/roscore 실제 공개 저장소 기준</span>  
       </div>  
       <div class="filters" role="tablist" aria-label="Project categories">  
@@ -1062,7 +1082,7 @@
     <!-- ACHIEVEMENTS -->  
     <section id="badges">  
       <div class="sec-head">  
-        <h2><span>04 //</span> GitHub Achievements</h2>  
+        <h2><span>05 //</span> GitHub Achievements</h2>  
         <span class="sec-note">프로필 실제 인증 배지</span>  
       </div>  
       <div class="ach-row">
@@ -1148,15 +1168,15 @@
     };  
     const MODES = ["dual", "teio", "hoshino"];  
     function setOshiMode(mode) {  
-      if (!MODES.includes(mode)) mode = "dual";  
+      if (!MODES.includes(mode)) mode = "teio";  
       document.documentElement.dataset.oshi = mode;  
-      localStorage.setItem("roscore-oshi-mode", mode);  
+      localStorage.setItem("roscore-theme-v2", mode);  
       document.getElementById("modeBanner").textContent = MODE_META[mode];  
       document.querySelectorAll(".oshi-btn").forEach(b => {  
         b.classList.toggle("active", b.dataset.mode === mode);  
       });  
     }  
-    setOshiMode(localStorage.getItem("roscore-oshi-mode") || "dual");
+    setOshiMode(localStorage.getItem("roscore-theme-v2") || "teio");
 
     document.querySelectorAll(".oshi-btn").forEach(btn => {  
       btn.addEventListener("click", () => setOshiMode(btn.dataset.mode));  
@@ -1279,11 +1299,11 @@
         return;  
       }  
       if (lower === "whoami") {  
-        printLine(cmd, `roscore · Humanoid Robot Engineer @ AeiRobot (Republic of Korea)\n본업: 제어 시스템 · 시스템 아키텍처 · 액추에이터 · Rust/WASM 브라우저 랩\n덕질: 토카이 테이오(우마무스메) × 타카나시 호시노(블루 아카이브)`);  
+        printLine(cmd, `Junhee Won · Full-size humanoid robotics systems engineer @ AeiROBOT\nEmbedded firmware → real-time kernel / OS → fieldbus → servo control → robot architecture\nResearch: actuator development, hardware-in-the-loop validation, system identification and simulation.\nType stack for the engineering layers.`);  
         return;  
       }  
       if (lower === "stack") {  
-        printLine(cmd, `CORE      : Rust · WebAssembly · WebGL2 · C++ · C · Python\nROBOTICS  : ROS · URDF/MJCF · LIPM/ZMP · Impedance Control · EPOS4\nBUS / HW  : CAN / CAN-FD · DBC · EtherCAT (KiCad/Gerber) · I2C · Encoders\nINFRA     : Linux · CMake · Docker · MATLAB · GitHub Actions`);  
+        printLine(cmd, `EMBEDDED FIRMWARE : Rust / C / C++ — Motor-drive firmware, interrupt-driven control, encoder feedback, calibration, fault handling and firmware lifecycle.\nKERNEL & ROBOT OS : Linux / real-time — PREEMPT_RT integration, scheduler and interrupt behavior, CPU affinity, timing/jitter analysis, and deployment on embedded compute.\nDETERMINISTIC COMMUNICATION : EtherCAT / CAN-FD — Distributed clocks, cyclic process data, CAN communication, synchronization, bus diagnostics and recovery.\nLOW-LEVEL MOTION CONTROL : Actuators / servo loops — FOC, cascaded current/velocity/position control, impedance, linear and rotary actuator integration, trajectory tracking and protection.\nROBOT SYSTEM ARCHITECTURE : ROS 2 / DDS / IPC — Hardware abstraction, real-time execution domains, middleware boundaries, state management and end-to-end integration.\nVERIFICATION & RESEARCH : HIL / simulation / data — Timing instrumentation, bench and regression tests, system identification, kinematics, simulation and reproducible analysis.`);  
         return;  
       }  
       if (lower === "stats") {  
@@ -1328,7 +1348,7 @@
       }  
       if (lower === "hachimi") {  
         burstParticles(cx, cy, "teio", 18);  
-        printLine(cmd, `<span class="term-gold">하치미~ 하치미~ 하치미~! 🍯</span>\n액추에이터 토크 리미트 해제! (농담이고 안전 제한은 절대 준수합니다)`);  
+        printLine(cmd, `<span class="term-gold">하치미~ 하치미~ 하치미~! 🍯</span>\n[TEIO] Ready for the next engineering challenge.`);  
         return;  
       }  
       if (lower === "oshi") {  
@@ -1340,7 +1360,7 @@
       if (lower === "nap") {  
         setOshiMode("hoshino");  
         burstParticles(cx, cy, "hoshino", 10);  
-        printLine(cmd, `<span class="term-pink">Zzz...</span> 휴머노이드 제어 루프 1kHz 정상, 호시노 부장 낮잠 모드 진입.\n경고: 깨우면 샷건 대신 <span class="term-hl">URDF 관성 행렬 에러</span>를 던집니다.`);  
+        printLine(cmd, `<span class="term-pink">Zzz...</span> [HOSHINO] Taking a short break.\n경고: 깨우면 샷건 대신 <span class="term-hl">URDF 관성 행렬 에러</span>를 던집니다.`);  
         return;  
       }  
       if (lower.startsWith("open ")) {  
@@ -1370,7 +1390,7 @@
 
     // Progressive enhancement: a single guide sprite; no click interception.
     const guideBtn=document.getElementById("guideBtn");
-    const guideAnchors=[...document.querySelectorAll(".hero-main h1,#terminal .sec-head h2,#research .sec-head h2,#labs .sec-head h2,#badges .sec-head h2")];
+    const guideAnchors=[...document.querySelectorAll(".hero-main h1,.systems-card h3,#systems .sec-head h2,#terminal .sec-head h2,#research .sec-head h2,#labs .sec-head h2,#badges .sec-head h2")];
     const guideSprite=document.createElement("img");
     guideSprite.src="assets/teio-guide.png";
     guideSprite.alt="";
