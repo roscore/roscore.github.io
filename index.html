@@ -824,6 +824,26 @@
     .avatar-wrap .character-art {object-fit:contain; border-radius:16px; border:0; image-rendering:pixelated; background:transparent;}
     .mini-oshi-row .oshi-card {min-width:0;}
     .fan-note {font-size:.68rem;color:var(--dim);text-align:center;margin-top:6px;}
+
+    .avatar-caption{font-size:.78rem;color:var(--dim);text-align:center;margin:6px 0 0;}
+    .hero-main h1,.sec-head h2{position:relative;}
+    .guide-anchor{padding-inline-start:36px;}
+    .mascot-guide{position:absolute;left:0;top:50%;width:32px;height:32px;object-fit:contain;transform:translateY(-50%);pointer-events:none;z-index:1;image-rendering:pixelated;}
+    .mascot-guide.arrive{animation:guide-arrive .32s ease-out both;}
+    @keyframes guide-arrive{from{opacity:0;transform:translate(-6px,-50%);}to{opacity:1;transform:translate(0,-50%);}}
+    @media(max-width:620px){.guide-anchor{padding-inline-start:28px;}.mascot-guide{width:25px;height:25px;}}
+    @media (hover:hover) and (pointer:fine) {
+      [data-mascot-cursor="true"] body {cursor:url("assets/cursor-teio.svg") 2 2,auto;}
+      [data-mascot-cursor="true"] a[href], [data-mascot-cursor="true"] button:not(:disabled), [data-mascot-cursor="true"] [role="button"] {cursor:url("assets/cursor-teio.svg") 2 2,pointer;}
+      [data-mascot-cursor="true"][data-cursor-state="hoshino"] body {cursor:url("assets/cursor-hoshino.svg") 2 2,auto;}
+      [data-mascot-cursor="true"][data-cursor-state="hoshino"] a[href], [data-mascot-cursor="true"][data-cursor-state="hoshino"] button:not(:disabled), [data-mascot-cursor="true"][data-cursor-state="hoshino"] [role="button"] {cursor:url("assets/cursor-hoshino.svg") 2 2,pointer;}
+      [data-mascot-cursor="true"][data-cursor-state="teio"][data-cursor-ready="hop"] :is(a[href],button:not(:disabled),[role="button"]) {cursor:url("assets/cursor-teio-hop.svg") 2 2,pointer;}
+      [data-mascot-cursor="true"][data-cursor-state="teio"][data-cursor-ready="ready"] :is(a[href],button:not(:disabled),[role="button"]) {cursor:url("assets/cursor-teio-ready.svg") 2 2,pointer;}
+      [data-mascot-cursor="true"] input,[data-mascot-cursor="true"] textarea,[data-mascot-cursor="true"] [contenteditable] {cursor:text;}
+    }
+    [data-mascot="off"] .guide-anchor {padding-inline-start:0;}
+    @media(prefers-reduced-motion:reduce){.mascot-guide.arrive{animation:none!important;}}
+
   </style>  
 </head>  
 <body>  
@@ -854,6 +874,7 @@
           <button class="oshi-btn" data-mode="teio" type="button">👑 TEIO</button>  
           <button class="oshi-btn" data-mode="hoshino" type="button">💤 HOSHINO</button>  
         </div>  
+        <button id="guideBtn" class="btn-chip" type="button" aria-pressed="true" title="Toggle mascot guidance and cursors">MASCOTS ON</button>
         <button id="lightBtn" class="btn-chip" type="button" aria-pressed="false">LIGHT</button>
         <button id="fxBtn" class="btn-chip" type="button" aria-pressed="true">FX ON ✨</button>  
         <a class="btn-chip" href="https://github.com/roscore" target="_blank" rel="noopener">GitHub ↗</a>  
@@ -932,33 +953,11 @@
           <span class="main-avatar-tag">@roscore · LIVE AVATAR</span>  
         </div>
 
-        <div class="mini-oshi-row">  
-          <div class="oshi-card teio" data-quick-mode="teio" title="클릭해서 TEIO 모드로 전환">  
-            <span class="oshi-badge-top">👑 TEIO</span>  
-            <div class="avatar-wrap">  
-                
-              <img class="drop-img character-art" src="assets/teio.png" alt="Tokai Teio fan illustration" width="512" height="512" decoding="async" />  
-            </div>  
-            <div class="oshi-quote">"무패의 3관 스텝!"</div>  
-          </div>
-
-          <div class="oshi-card hoshino" data-quick-mode="hoshino" title="클릭해서 HOSHINO 모드로 전환">  
-            <span class="oshi-badge-top">💤 HOSHINO</span>  
-            <div class="avatar-wrap">  
-                
-              <img class="drop-img character-art" src="assets/hoshino.png" alt="Takanashi Hoshino fan illustration" width="512" height="512" decoding="async" />  
-            </div>  
-            <div class="oshi-quote">"으헤~ 낮잠 자자~"</div>  
-          </div>  
-        </div>  
+        <p class="avatar-caption">Humanoid robotics · Real-time control</p>  
       </aside>  
     </section>
 
-    <div class="sticker-ribbon" aria-label="Mascot Stickers">  
-      <span class="sticker s1">🍯 하치미~ 에너지 충전 완료</span>  
-      <span class="sticker s2">💤 으헤~ 디버깅 끝나면 10분만 낮잠…</span>  
-      <span class="sticker s3">⚙️ ZMP 오차 0 수렴 도전 중 (25 featured projects)</span>  
-    </div>
+    
 
     <!-- TELEMETRY: OSCILLOSCOPE + VERIFIED KPIS -->  
     <section class="telemetry-grid">  
@@ -1341,6 +1340,107 @@
     document.querySelectorAll(".hint-btn").forEach(b => {  
       b.addEventListener("click", () => runCmd(b.dataset.cmd));  
     });
+
+
+    // Progressive enhancement: a single guide sprite; no click interception.
+    const guideBtn=document.getElementById("guideBtn");
+    const guideAnchors=[...document.querySelectorAll(".hero-main h1,#terminal .sec-head h2,#labs .sec-head h2,#badges .sec-head h2")];
+    const guideSprite=document.createElement("img");
+    guideSprite.src="assets/teio-guide.png";
+    guideSprite.alt="";
+    guideSprite.setAttribute("aria-hidden","true");
+    guideSprite.className="mascot-guide";
+    let guideEnabled=localStorage.getItem("roscore-mascots")!=="off";
+    let guideCurrent=null, guideQueued=false;
+    const finePointer=window.matchMedia("(hover:hover) and (pointer:fine)");
+    const idleMs=3000;
+    let idleTimer=null, lastPointer=null, activeAction=null, hopTimer=null;
+    function stopIdleTimer(){if(idleTimer!==null){clearTimeout(idleTimer);idleTimer=null;}}
+    function startMovingCursor(){
+      stopIdleTimer();
+      if(!guideEnabled||!finePointer.matches||document.hidden)return;
+      document.documentElement.dataset.cursorState="teio";
+      idleTimer=setTimeout(()=>{
+        idleTimer=null;
+        if(guideEnabled&&finePointer.matches&&!document.hidden)document.documentElement.dataset.cursorState="hoshino";
+      },idleMs);
+    }
+    function clearAction(){
+      if(hopTimer!==null){clearTimeout(hopTimer);hopTimer=null;}
+      activeAction=null;
+      document.documentElement.dataset.cursorReady="none";
+    }
+    function expectAction(target){
+      const action=target?.closest?.('a[href],button:not(:disabled),[role="button"]');
+      const next=action&&action.getAttribute("aria-disabled")!=="true"?action:null;
+      if(next===activeAction)return;
+      clearAction();
+      if(!next)return;
+      activeAction=next;
+      const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.documentElement.dataset.cursorReady=reduced?"ready":"hop";
+      if(!reduced)hopTimer=setTimeout(()=>{
+        hopTimer=null;
+        if(activeAction===next)document.documentElement.dataset.cursorReady="ready";
+      },140);
+    }
+    function recordMouseMove(e){
+      if(!guideEnabled||!finePointer.matches||(e.pointerType&&e.pointerType!=="mouse"))return;
+      const same=lastPointer&&lastPointer.x===e.clientX&&lastPointer.y===e.clientY;
+      expectAction(e.target);
+      if(same)return;
+      lastPointer={x:e.clientX,y:e.clientY};
+      startMovingCursor();
+    }
+    window.addEventListener("pointermove",recordMouseMove,{passive:true});
+    document.addEventListener("pointerleave",clearAction,{passive:true});
+    document.addEventListener("pointerover",e=>{if(guideEnabled&&finePointer.matches)expectAction(e.target);},{passive:true});
+
+    document.addEventListener("visibilitychange",()=>{if(document.hidden)stopIdleTimer();else{lastPointer=null;startMovingCursor();}});
+
+    function chooseGuideAnchor(anchors, height){
+      // Aim at the nearest visible heading just above the reading area, stable while scrolling.
+      const zone=Math.min(160,height*.28);
+      let selected=null, best=Infinity;
+      for(const el of anchors){
+        const rect=el.getBoundingClientRect();
+        if(rect.bottom<45 || rect.top>height-45) continue;
+        const d=Math.abs(rect.top-zone);
+        if(d<best){best=d;selected=el;}
+      }
+      return selected;
+    }
+    function refreshGuide(){
+      guideQueued=false;
+      if(!guideEnabled||finePointer.matches)return;
+      const next=chooseGuideAnchor(guideAnchors,window.innerHeight);
+      if(!next){if(guideCurrent){guideSprite.remove();guideCurrent=null;}return;}
+      if(next===guideCurrent)return;
+      guideCurrent=next;
+      guideSprite.classList.remove("arrive");
+      next.appendChild(guideSprite);
+      // Restart the short arrival animation once per section, not continuously.
+      requestAnimationFrame(()=>{if(guideEnabled&&guideCurrent===next)guideSprite.classList.add("arrive");});
+    }
+    function queueGuide(){if(!guideQueued){guideQueued=true;requestAnimationFrame(refreshGuide);}}
+    function setGuide(enabled){
+      guideEnabled=enabled;
+      document.documentElement.dataset.mascot=enabled?"on":"off";
+      document.documentElement.dataset.mascotCursor=String(enabled&&finePointer.matches);
+      guideBtn.textContent=enabled?"GUIDE ON":"GUIDE OFF";
+      guideBtn.setAttribute("aria-pressed",String(enabled));
+      localStorage.setItem("roscore-mascots",enabled?"on":"off");
+      if(enabled&&!finePointer.matches){guideAnchors.forEach(a=>a.classList.add("guide-anchor"));queueGuide();}
+      else{guideSprite.remove();guideCurrent=null;guideAnchors.forEach(a=>a.classList.remove("guide-anchor"));}
+      lastPointer=null;clearAction();
+      if(enabled&&finePointer.matches)startMovingCursor();
+      else{stopIdleTimer();document.documentElement.dataset.cursorState="teio";}
+    }
+    guideBtn.addEventListener("click",()=>setGuide(!guideEnabled));
+    window.addEventListener("scroll",queueGuide,{passive:true});
+    window.addEventListener("resize",queueGuide,{passive:true});
+    finePointer.addEventListener?.("change",()=>setGuide(guideEnabled));
+    setGuide(guideEnabled);
 
     /* KST Clock */  
     function tickClock() {  
