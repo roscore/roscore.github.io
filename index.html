@@ -977,9 +977,9 @@
       </div>  
       <div class="kpi-grid">  
         <div class="card-surface kpi"><div class="val">25</div><div class="lbl">Featured public projects</div></div>  
-        <div class="card-surface kpi"><div class="val">5</div><div class="lbl">Project categories</div></div>  
-        <div class="card-surface kpi"><div class="val">2</div><div class="lbl">Verified achievement types</div></div>  
-        <div class="card-surface kpi"><div class="val"><a href="https://github.com/roscore" target="_blank" rel="noopener">Live</a></div><div class="lbl">GitHub activity</div></div>  
+        <div class="card-surface kpi"><div class="val">309</div><div class="lbl">Public repositories · 12/30</div></div>  
+        <div class="card-surface kpi"><div class="val">5</div><div class="lbl">Verified achievement types</div></div>  
+        <div class="card-surface kpi"><div class="val">132</div><div class="lbl">Stars given · 12/30</div></div>  
       </div>  
     </section>
 
@@ -1047,7 +1047,7 @@
         <span class="sec-note">프로필 실제 인증 배지</span>  
       </div>  
       <div class="ach-row">
-        <span class="ach">Pull Shark ×3</span><span class="ach">Pair Extraordinaire ×3</span><a class="ach" href="https://github.com/roscore?tab=achievements">View on GitHub</a>
+        <span class="ach">Pull Shark ×3</span><span class="ach">Pair Extraordinaire ×3</span><span class="ach">YOLO</span><span class="ach">Quickdraw</span><span class="ach">Arctic Code Vault Contributor</span><a class="ach" href="https://github.com/roscore?tab=achievements">View on GitHub</a>
       </div>  
     </section>
 
@@ -1268,7 +1268,7 @@
         return;  
       }  
       if (lower === "stats") {  
-        printLine(cmd, `Featured projects: ${REPOS.length}\nCategories: 5\nAchievements: Pull Shark ×3; Pair Extraordinaire ×3\nLive statistics: github.com/roscore`);  
+        printLine(cmd, `Featured projects: ${REPOS.length}\nPublic repositories: 309 (2026-12-30)\nStars given: 132 (2026-12-30)\nAchievements: Pull Shark ×3; Pair Extraordinaire ×3; YOLO; Quickdraw; Arctic Code Vault\nLive statistics: github.com/roscore`);  
         return;  
       }  
       if (lower === "ls robotics" || lower === "ls") {  
@@ -1359,7 +1359,8 @@
     /* Dual-Channel Oscilloscope matching active Oshi theme */  
     const canvas = document.getElementById("scope");  
     const ctx = canvas.getContext("2d");  
-    let phase = 0;  
+    let phase = 0;
+    let scopeFrame = null;  
     function drawScope() {  
       const w = canvas.width, h = canvas.height;  
       const mode = document.documentElement.dataset.oshi || "dual";  
@@ -1393,9 +1394,9 @@
       ctx.stroke();
 
       phase += reduceMotion ? 0 : 0.055;  
-      if (!reduceMotion && !document.hidden) requestAnimationFrame(drawScope);  
+      if (!reduceMotion && !document.hidden) scopeFrame=requestAnimationFrame(drawScope);  
     }  
-    document.addEventListener("visibilitychange",()=>{if(!document.hidden && !reduceMotion) drawScope();});
+    document.addEventListener("visibilitychange",()=>{if(scopeFrame!==null){cancelAnimationFrame(scopeFrame);scopeFrame=null;}if(!document.hidden) drawScope();});
     drawScope();  
   </script>  
 </body>  
