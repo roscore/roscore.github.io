@@ -902,7 +902,7 @@
     <div class="ticker-track">  
       <span class="t-gold">★ UNDEFEATED TRIPLE CROWN</span>  
       <span>ROS 2</span>  
-      <span class="t-cyan">CAN-FD / ETHERCAT</span>  
+      <span class="t-cyan">ETHERCAT / CAN-FD</span>
       <span class="t-pink">UHE~ 낮잠 시간</span>  
       <span>RUST / C / C++</span>  
       <span class="t-gold">HACHIMI~!!</span>  
@@ -911,7 +911,7 @@
       <span>EMBEDDED CONTROL</span>  
       <span class="t-gold">★ UNDEFEATED TRIPLE CROWN</span>  
       <span>ROS 2</span>  
-      <span class="t-cyan">CAN-FD / ETHERCAT</span>  
+      <span class="t-cyan">ETHERCAT / CAN-FD</span>
       <span class="t-pink">UHE~ 낮잠 시간</span>  
       <span>RUST / C / C++</span>  
       <span class="t-gold">HACHIMI~!!</span>  
@@ -928,7 +928,7 @@
         <div id="modeBanner" class="mode-banner">👑 TEIO · ROYAL BLUE / GOLD</div>  
         <h1>@roscore<span class="cursor" aria-hidden="true"></span></h1>  
         <p class="lead">  
-          <strong>Full-size humanoid robotics systems engineer</strong> · AeiROBOT, Republic of Korea. I contribute across firmware, real-time Linux and robot OS, deterministic communication, low-level motion control, and platform integration.  
+          <strong>Full-size humanoid robotics systems engineer</strong> · AeiROBOT, Republic of Korea. I contribute across firmware, real-time Linux and robot OS, EtherCAT-focused deterministic communication, low-level robot control, and platform integration.
         </p>  
         <div class="cta-row">  
           <a class="btn-primary" href="https://github.com/roscore" target="_blank" rel="noopener">GitHub profile</a>  
@@ -937,12 +937,12 @@
           <a class="btn-chip" href="https://arobot4all.com/" target="_blank" rel="noopener">arobot4all.com</a>  
         </div>  
         <div class="chip-row">  
-          <span class="chip">Embedded Rust / C / C++</span>  
+          <span class="chip">Motor-drive firmware / FOC</span>
           <span class="chip">PREEMPT_RT</span>  
-          <span class="chip">Servo control / FOC</span>  
+          <span class="chip">Robot dynamics / IK / MPC</span>
           <span class="chip">ROS 2 / DDS</span>  
           <span class="chip">HIL / System ID</span>  
-          <span class="chip">CAN-FD / EtherCAT</span>  
+          <span class="chip">EtherCAT / CAN-FD</span>
           <span class="chip">System architecture</span>  
         </div>  
       </div>
@@ -978,10 +978,10 @@
     <section id="systems">
       <div class="sec-head"><h2><span>01 //</span> Full-size humanoid systems</h2><span class="sec-note">Engineering scope · firmware to platform</span></div>
       <div class="systems-grid">
-        <article class="card-surface systems-card"><div class="systems-no">01 / Rust / C / C++</div><h3>Embedded firmware</h3><p>Motor-drive firmware, interrupt-driven control, encoder feedback, calibration, fault handling and firmware lifecycle.</p></article>
+        <article class="card-surface systems-card"><div class="systems-no">01 / Rust / C / C++</div><h3>Embedded firmware</h3><p>Motor-drive firmware, FOC and cascaded servo loops, interrupt-driven control, encoder feedback, calibration and fault handling.</p></article>
         <article class="card-surface systems-card"><div class="systems-no">02 / Linux / real-time</div><h3>Kernel &amp; robot OS</h3><p>PREEMPT_RT integration, scheduler and interrupt behavior, CPU affinity, timing/jitter analysis, and deployment on embedded compute.</p></article>
-        <article class="card-surface systems-card"><div class="systems-no">03 / EtherCAT / CAN-FD</div><h3>Deterministic communication</h3><p>Distributed clocks, cyclic process data, CAN communication, synchronization, bus diagnostics and recovery.</p></article>
-        <article class="card-surface systems-card"><div class="systems-no">04 / Actuators / servo loops</div><h3>Low-level motion control</h3><p>FOC, cascaded current/velocity/position control, impedance, linear and rotary actuator integration, trajectory tracking and protection.</p></article>
+        <article class="card-surface systems-card"><div class="systems-no">03 / EtherCAT / CAN-FD</div><h3>Deterministic communication</h3><p>EtherCAT distributed clocks, cyclic process data, synchronization, diagnostics and recovery; CAN / CAN FD as a secondary fieldbus.</p></article>
+        <article class="card-surface systems-card"><div class="systems-no">04 / Dynamics / kinematics / MPC</div><h3>Low-level robot control</h3><p>Inverse dynamics, inverse kinematics, robot model predictive control (MPC), impedance and trajectory tracking.</p></article>
         <article class="card-surface systems-card"><div class="systems-no">05 / ROS 2 / DDS / IPC</div><h3>Robot system architecture</h3><p>Hardware abstraction, real-time execution domains, middleware boundaries, state management and end-to-end integration.</p></article>
         <article class="card-surface systems-card"><div class="systems-no">06 / HIL / simulation / data</div><h3>Verification &amp; research</h3><p>Timing instrumentation, bench and regression tests, system identification, kinematics, simulation and reproducible analysis.</p></article>
       </div>
@@ -1305,11 +1305,11 @@
         return;  
       }  
       if (lower === "whoami") {  
-        printLine(cmd, `Junhee Won · Full-size humanoid robotics systems engineer @ AeiROBOT\nEmbedded firmware → real-time kernel / OS → fieldbus → servo control → robot architecture\nResearch: actuator development, hardware-in-the-loop validation, system identification and simulation.\nType stack for the engineering layers.`);  
+        printLine(cmd, `Junhee Won · Full-size humanoid robotics systems engineer @ AeiROBOT\nEmbedded firmware → real-time kernel / OS → EtherCAT-focused fieldbus → low-level robot control → robot architecture\nResearch: actuator development, hardware-in-the-loop validation, system identification and simulation.\nType stack for the engineering layers.`);
         return;  
       }  
       if (lower === "stack") {  
-        printLine(cmd, `EMBEDDED FIRMWARE : Rust / C / C++ — Motor-drive firmware, interrupt-driven control, encoder feedback, calibration, fault handling and firmware lifecycle.\nKERNEL & ROBOT OS : Linux / real-time — PREEMPT_RT integration, scheduler and interrupt behavior, CPU affinity, timing/jitter analysis, and deployment on embedded compute.\nDETERMINISTIC COMMUNICATION : EtherCAT / CAN-FD — Distributed clocks, cyclic process data, CAN communication, synchronization, bus diagnostics and recovery.\nLOW-LEVEL MOTION CONTROL : Actuators / servo loops — FOC, cascaded current/velocity/position control, impedance, linear and rotary actuator integration, trajectory tracking and protection.\nROBOT SYSTEM ARCHITECTURE : ROS 2 / DDS / IPC — Hardware abstraction, real-time execution domains, middleware boundaries, state management and end-to-end integration.\nVERIFICATION & RESEARCH : HIL / simulation / data — Timing instrumentation, bench and regression tests, system identification, kinematics, simulation and reproducible analysis.`);  
+        printLine(cmd, `EMBEDDED FIRMWARE : Rust / C / C++ — Motor-drive firmware, FOC and cascaded servo loops, interrupt-driven control, encoder feedback, calibration and fault handling.\nKERNEL & ROBOT OS : Linux / real-time — PREEMPT_RT integration, scheduler and interrupt behavior, CPU affinity, timing/jitter analysis, and deployment on embedded compute.\nDETERMINISTIC COMMUNICATION : EtherCAT / CAN-FD — EtherCAT distributed clocks, cyclic process data, synchronization, diagnostics and recovery; CAN / CAN FD as a secondary fieldbus.\nLOW-LEVEL ROBOT CONTROL : Dynamics / kinematics / MPC — Inverse dynamics, inverse kinematics, robot model predictive control (MPC), impedance and trajectory tracking.\nROBOT SYSTEM ARCHITECTURE : ROS 2 / DDS / IPC — Hardware abstraction, real-time execution domains, middleware boundaries, state management and end-to-end integration.\nVERIFICATION & RESEARCH : HIL / simulation / data — Timing instrumentation, bench and regression tests, system identification, kinematics, simulation and reproducible analysis.`);
         return;  
       }  
       if (lower === "stats") {  
