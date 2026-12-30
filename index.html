@@ -997,8 +997,8 @@
         <canvas id="scope" width="520" height="148"></canvas>  
       </div>  
       <div class="kpi-grid">  
-        <div class="card-surface kpi"><div class="val">25</div><div class="lbl">Featured public projects</div></div>  
-        <div class="card-surface kpi"><div class="val">309</div><div class="lbl">Public repositories · 12/30</div></div>  
+        <div class="card-surface kpi"><div class="val">31</div><div class="lbl">Featured public projects</div></div>  
+        <div class="card-surface kpi"><div class="val">315</div><div class="lbl">Public repositories · 12/30</div></div>  
         <div class="card-surface kpi"><div class="val">5</div><div class="lbl">Verified achievement types</div></div>  
         <div class="card-surface kpi"><div class="val">132</div><div class="lbl">Stars given · 12/30</div></div>  
       </div>  
@@ -1101,7 +1101,13 @@
   </main>
 
   <script>  
-    const REPOS = [  
+    const REPOS = [
+      {"name":"lipm-workbench","cat":"control","lang":"Rust / WASM","desc":"Exact event-aligned LIPM, ZMP and DCM; reproducible SI traces."},
+      {"name":"push-bot-capture","cat":"control","lang":"Rust","desc":"Analytic capture-point geometry with independent RK4 reference tests."},
+      {"name":"urdf-kincheck","cat":"control","lang":"Rust / WASM","desc":"URDF mimic-chain resolution and reproducible SE(3) forward kinematics."},
+      {"name":"can-budget","cat":"bus","lang":"Rust","desc":"CAN / CAN FD and CiA 401/402 profile-aware CANopen traffic budgets."},
+      {"name":"actlog-audit","cat":"bus","lang":"Rust","desc":"Exact-nanosecond timebase, gap-aware statistics and threshold exposure."},
+      {"name":"ecat-interconnect","cat":"bus","lang":"Rust / WASM","desc":"Analytical interconnect sensitivity and local-only board visualization."},  
       { name: "zmp-lab", cat: "control", lang: "Rust / WASM", desc: "Humanoid ZMP & capture-point walking lab (WebGL2) — runs in your browser." },  
       { name: "push-bot", cat: "control", lang: "Rust / WASM", desc: "3D humanoid push-recovery sandbox in the browser (LIPM capture point)." },  
       { name: "urdf-check", cat: "control", lang: "Rust / WASM", desc: "URDF/MJCF 3D inspector with rule-based checks for limits, inertia, collisions, and mass." },  
@@ -1307,7 +1313,7 @@
         return;  
       }  
       if (lower === "stats") {  
-        printLine(cmd, `Featured projects: ${REPOS.length}\nPublic repositories: 309 (2026-12-30)\nStars given: 132 (2026-12-30)\nAchievements: Pull Shark ×3; Pair Extraordinaire ×3; YOLO; Quickdraw; Arctic Code Vault\nLive statistics: github.com/roscore`);  
+        printLine(cmd, `Featured projects: ${REPOS.length}\nPublic repositories: 315 (2026-12-30)\nStars given: 132 (2026-12-30)\nAchievements: Pull Shark ×3; Pair Extraordinaire ×3; YOLO; Quickdraw; Arctic Code Vault\nLive statistics: github.com/roscore`);  
         return;  
       }  
       if (lower === "ls robotics" || lower === "ls") {  
@@ -1377,7 +1383,7 @@
       printLine(cmd, `command not found: ${escapeHtml(cmd)} — <span class="term-hl">help</span> 또는 <span class="term-pink">teio</span> / <span class="term-pink">hoshino</span> 입력!`);  
     }
 
-    printLine(null, `Booted <span class="term-gold">TEIO</span> × <span class="term-pink">HOSHINO</span> terminal [25 featured projects]. <span class="term-hl">help</span> 로 명령어 확인!`);  
+    printLine(null, `Booted <span class="term-gold">TEIO</span> × <span class="term-pink">HOSHINO</span> terminal [31 featured projects]. <span class="term-hl">help</span> 로 명령어 확인!`);  
     form.addEventListener("submit", e => {  
       e.preventDefault();  
       runCmd(input.value);  
